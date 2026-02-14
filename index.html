@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>UNTUK JAVANKA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #004a99;
+            background: linear-gradient(145deg, #004a99, #0066b3, #0077be);
+            background-attachment: fixed;
+            font-family: 'Arial Unicode MS', 'Arial', 'Helvetica', sans-serif;
+            letter-spacing: -0.05em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.8rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        
+        .falling-hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+            overflow: hidden;
+        }
+
+        .heart-particle {
+            position: absolute;
+            font-size: 1.8rem;
+            opacity: 0.8;
+            user-select: none;
+            color: #c9c3ff;
+            text-shadow: 0 0 12px #d0cbf7, 0 0 20px #ffffff;
+            animation: fall linear infinite;
+            top: -10%;
+            will-change: transform;
+            filter: drop-shadow(0 0 10px #a5bbff);
+            font-weight: bold;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.9; }
+            100% { transform: translateY(100vh) rotate(300deg); opacity: 0.3; }
+        }
+
+        .size-s { font-size: 1.2rem; }
+        .size-m { font-size: 2rem; }
+        .size-l { font-size: 2.8rem; }
+
+        .valentine-card {
+            max-width: 900px;
+            width: 100%;
+            background: rgba(173, 216, 255, 0.7);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-radius: 60px 60px 50px 50px;
+            box-shadow: 
+                0 0 0 4px #ffffff,
+                0 30px 40px -15px #001f4f,
+                inset 0 -5px 15px #cce7ff,
+                inset 0 5px 20px #ffffff;
+            padding: 1.8rem 1.5rem 2.2rem 1.5rem;
+            border: 3px solid white;
+            z-index: 20;
+            position: relative;
+        }
+
+        .pinyon-title {
+            font-family: 'Pinyon Script', cursive;
+            font-size: 3.8rem;
+            font-weight: 400;
+            color: #fff;
+            text-shadow: 2px 2px 0 #003b6f, 4px 4px 0 #99ccff;
+            letter-spacing: normal;
+            text-align: center;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+
+        
+        .scene {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            aspect-ratio: 4 / 5.5;
+            margin: 0.5rem auto;
+            perspective: 1200px;
+            cursor: pointer;
+        }
+
+        .card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.3, 1.2);
+            transform-style: preserve-3d;
+            border-radius: 50px;
+            box-shadow: 0 25px 30px -8px #002856, 0 0 0 5px #ffffff inset;
+        }
+
+        .card.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 50px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            padding: 1.5rem 1.2rem;
+            box-shadow: inset 0 -10px 15px #3a7ca5, inset 0 10px 20px #d9f0ff;
+            background: linear-gradient(145deg, #b3d9ff, #7fb9ff);
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        
+        .card-face::-webkit-scrollbar {
+            display: none;
+            width: 0;
+            background: transparent;
+        }
+
+        
+        .card-front {
+            background: linear-gradient(145deg, #9fc5ff, #6da6e0);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card-front h1 {
+            font-family: 'Pinyon Script', cursive;
+            font-size: 2.8rem;
+            color: white;
+            text-shadow: 2px 2px 0 #003366, 3px 3px 0 #00000080;
+            margin-bottom: 2rem;
+        }
+
+        .front-image {
+            width: 250px;
+            height: 250px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .front-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .front-footer {
+            background: #002856;
+            color: white;
+            padding: 0.5rem 1.8rem;
+            border-radius: 40px;
+            margin-top: 2rem;
+            font-size: 1rem;
+            border: 2px solid white;
+        }
+
+        
+        .card-back {
+            transform: rotateY(180deg);
+            background: linear-gradient(145deg, #add6ff, #8fc5ff);
+            justify-content: flex-start;
+            align-items: center;
+        }
+
+        
+        .back-title {
+            width: 100%;
+            margin-bottom: 0.8rem;
+            flex-shrink: 0;
+            text-align: center;
+        }
+
+        .message-title {
+            font-family: 'Pinyon Script', cursive;
+            font-size: 2.5rem;
+            color: #002856;
+            text-shadow: 1px 1px 0 #ffffff;
+            text-align: center;
+        }
+
+        
+        .letter-wrapper {
+            width: 100%;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            margin-bottom: 0.2rem;
+        }
+
+    
+        .long-message {
+            font-family: 'Arial Unicode MS', sans-serif;
+            letter-spacing: -0.04em;
+            font-size: 1.1rem;
+            background: #c2e0ff;
+            padding: 1.1rem 1rem;
+            border-radius: 30px;
+            border: 3px dashed #002856;
+            color: #001e45;
+            width: 100%;
+            flex: 0.9;
+            min-height: 0;
+            line-height: 1.4;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            text-align: left;
+            word-break: break-word;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        
+        .long-message::-webkit-scrollbar {
+            display: none;
+        }
+
+        .stamp {
+            background: #00387e;
+            color: #b3dbff;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            margin-top: 0.2rem;
+            width: fit-content;
+            align-self: center;
+            flex-shrink: 0;
+        }
+
+    
+        .music-dewa19 {
+            background: #003974cc;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            border-radius: 60px;
+            padding: 0.8rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            border: 3px solid white;
+            margin: 1rem 0 0.5rem;
+            color: white;
+            font-weight: bold;
+            flex-wrap: wrap;
+        }
+
+        .audio-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: #002856;
+            padding: 0.3rem 1.2rem;
+            border-radius: 50px;
+            border: 2px solid white;
+        }
+
+        .audio-btn {
+            background: #c9c3ff;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            border: 2px solid white;
+            color: #002856;
+            font-weight: bold;
+            transition: all 0.2s ease;
+            animation: pulse-button 2s infinite ease-in-out;
+        }
+
+        .audio-btn:active {
+            transform: scale(0.85);
+            background: #c9c3ff;
+        }
+
+        .audio-btn.paused {
+            animation: none;
+            transform: scale(1);
+            box-shadow: none;
+        }
+
+        @keyframes pulse-button {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 182, 209, 0.7); }
+            50% { transform: scale(1.1); box-shadow: 0 0 15px 5px rgba(255, 182, 209, 0.9); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 182, 209, 0.7); }
+        }
+
+        .audio-label {
+            color: white;
+            font-size: 1rem;
+        }
+
+        .footer-credit {
+            text-align: center;
+            color: #002856;
+            font-weight: bold;
+            background: #b3dbffdd;
+            padding: 0.5rem 1.5rem;
+            border-radius: 60px;
+            width: fit-content;
+            margin: 1.2rem auto 0.2rem;
+            border: 2px solid white;
+            font-size: 0.9rem;
+        }
+
+        
+        @media (max-width: 480px) {
+            .pinyon-title { font-size: 2.8rem; }
+            .scene { max-width: 320px; }
+            .card-face { padding: 1rem; }
+            .long-message { font-size: 1rem; }
+            .message-title { font-size: 2.5rem; }
+            .card-front h1 { margin-bottom: 1.5rem; }
+            .front-footer { margin-top: 1.5rem; }
+        }
+
+
+        .card-back {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            overflow: hidden;
+        }
+        
+        .back-title {
+            flex-shrink: 0;
+        }
+        
+        .letter-wrapper {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .long-message {
+            flex: 0.9;
+            min-height: 0;
+        }
+        
+        .stamp {
+            flex-shrink: 0;
+            margin-top: 0.2rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="falling-hearts-container" id="fallingHearts"></div>
+
+<div class="valentine-card">
+    <div class="pinyon-title">valentine card</div>
+
+
+    <div class="scene" id="cardScene">
+        <div class="card" id="flipCard">
+            <div class="card-face card-front">
+                <h1>To My Dearest</h1>
+                <div class="front-image">
+                    <img src="heart.png" alt="heart">
+                </div>
+                <div class="front-footer">
+                    click me!
+                </div>
+            </div>
+
+            <div class="card-face card-back">
+                <div class="back-title">
+                    <div class="message-title">Happy Valentine</div>
+                </div>
+
+                <div class="letter-wrapper">
+                    <div class="long-message">
+                        <p style="margin-bottom:0.8rem;">Javanka,</p>
+                        <p>I still remember the first time we really talked waktu OS tulalit, you were so humble, beneran easy to talk to dan kamu banyak ketawa.</p>
+                        <p style="margin:0.8rem 0;">Ketawa kamu addicted, anyone who hears it would want to be the reason you laugh every single day. There's something so warm about it.</p>
+                        <p>I also remember when I first started catching feelings and decided to make a move. I was literally overthinking the whole day </p> 
+                        <p>"Should I do this? What if she's not into me? What if I ruin the friendship?"</p>
+                        <p style="margin:0.8rem 0;">But yeah, I took a leap. Didn't know taking a little risk would give me someone this special</p>
+                        <p style="margin:0.8rem 0;">Thank you for letting me in, for staying, and for waiting while I figured out how to say all of this.</p>
+                        <p>Happy valentine's day my pretty wife! </p>
+
+                    </div>
+                </div>
+
+                <div class="stamp">With love, Yujie.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="music-dewa19">
+        <span>Dewa 19 - Aku Milikmu</span>
+        <div class="audio-controls">
+            <button class="audio-btn" id="playPauseBtn">▶️</button>
+            <span class="audio-label" id="audioStatus">pause</span>
+        </div>
+        <audio id="dewa19Audio" loop preload="auto">
+            <source src="Aku Milikmu (1).mp3" type="audio/mpeg">
+            Browser tidak mendukung audio.
+        </audio>
+    </div>
+
+    <div class="footer-credit">
+        &copy; 2026. All rights reserved, but my heart is yours.
+    </div>
+</div>
+
+<!-- fallinghearts -->
+<script>
+    (function() {
+        const heartsContainer = document.getElementById('fallingHearts');
+        
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart-particle';
+            heart.textContent = '<3';
+            
+            const sizeRand = Math.random();
+            if (sizeRand < 0.33) heart.classList.add('size-s');
+            else if (sizeRand < 0.66) heart.classList.add('size-m');
+            else heart.classList.add('size-l');
+            
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (4 + Math.random() * 6) + 's';
+            heart.style.animationDelay = (Math.random() * 3) + 's';
+            heart.style.opacity = 0.6 + Math.random() * 0.4;
+            
+            heartsContainer.appendChild(heart);
+            
+            setTimeout(() => {
+                if (heart && heart.parentNode) heart.remove();
+            }, 12000);
+        }
+
+        for (let i = 0; i < 20; i++) {
+            setTimeout(() => createHeart(), i * 200);
+        }
+        setInterval(createHeart, 800);
+
+        // ========== FLIP CARD ==========
+        const card = document.getElementById('flipCard');
+        let isFlipped = false;
+
+        card.addEventListener('click', (e) => {
+            e.stopPropagation();
+            isFlipped = !isFlipped;
+            if (isFlipped) card.classList.add('flipped');
+            else card.classList.remove('flipped');
+        });
+
+        // ========== AUDIO PLAYER ==========
+        const audio = document.getElementById('dewa19Audio');
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        const audioStatus = document.getElementById('audioStatus');
+        let isPlaying = false;
+
+        playPauseBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (!isPlaying) {
+                audio.play();
+                playPauseBtn.textContent = '⏸️';
+                audioStatus.textContent = 'playing';
+                playPauseBtn.classList.remove('paused');
+                isPlaying = true;
+            } else {
+                audio.pause();
+                playPauseBtn.textContent = '▶️';
+                audioStatus.textContent = 'pause';
+                playPauseBtn.classList.add('paused');
+                isPlaying = false;
+            }
+        });
+
+        audio.addEventListener('ended', () => {
+            playPauseBtn.textContent = '▶️';
+            audioStatus.textContent = 'pause';
+            playPauseBtn.classList.add('paused');
+            isPlaying = false;
+        });
+
+        playPauseBtn.classList.add('paused');
+    })();
+</script>
+
+<style>
+    .falling-hearts-container { z-index: 5; }
+    .y2k-card { z-index: 20; }
+    
+    .card-front {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+    
+    html, body {
+        background-color: #004a99;
+    }
+    
+    .heart-particle {
+        color: #c9c3ff;
+        text-shadow: 0 0 12px #d0cbf7, 0 0 20px white;
+    }
+    
+    .card-back {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        overflow: hidden;
+    }
+    
+    .back-title {
+        flex-shrink: 0;
+    }
+    
+    .letter-wrapper {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .long-message {
+        flex: 0.9;
+        min-height: 0;
+    }
+    
+    .stamp {
+        flex-shrink: 0;
+        margin-top: 0.2rem;
+    }
+    
+    .audio-btn {
+        transition: all 0.2s ease;
+    }
+    
+    .audio-btn.paused {
+        animation: none;
+        transform: scale(1);
+        box-shadow: none;
+    }
+</style>
+</body>
+</html>
